@@ -12,8 +12,6 @@ export const generateStudySummary = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => summaryInput.parse(data))
   .handler(async ({ data, context }) => {
-    const lim = await import("./daily-limit.server");
-    await lim.ensureLimit(context.userId, "summary", 1, 3, "Você atingiu o limite de 3 resumos por dia. Volte amanhã!");
     const apiKey = process.env['LOVABLE_API_KEY']!;
     if (!apiKey) throw new Error("A geração por IA não está configurada neste momento.");
 
