@@ -34,6 +34,5 @@ export const generateStudySummary = createServerFn({ method: "POST" })
       references: references ?? [],
     });
     if (summary) await supabaseAdmin.from("ai_cache").upsert({ kind: "summary", cache_key: key, content: summary });
-    await lim.recordUsage(context.userId, "summary", 1);
     return { summary };
   });
