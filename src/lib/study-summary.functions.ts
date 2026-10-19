@@ -26,7 +26,7 @@ export const generateStudySummary = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const key = `${data.subject.toLowerCase()}\u0000${data.topic.toLowerCase()}`;
     const { data: cached } = await supabaseAdmin.from("ai_cache").select("content").eq("kind", "summary").eq("cache_key", key).maybeSingle();
-    if (cached?.content) { await lim.recordUsage(context.userId, "summary", 1); return { summary: cached.content }; }
+    if (cached?.content) { return { summary: cached.content }; }
     const summary = await createStudySummary({
       apiKey,
       subject: data.subject,
