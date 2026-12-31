@@ -3,7 +3,8 @@
 - [x] Conectar Mercado Pago e criar pagamento com confirmação segura e liberação do período comprado.
 - [x] Aplicar teste de 24 horas, 30 respostas, uma geração por ferramenta e sem Provão, preservando contas atuais.
 - [x] Integrar atendimento pelo WhatsApp confirmado.
-- [ ] Verificar a página, as regras de acesso e publicar.
+- [x] Verificar página, preços, atendimento IA e limite de respostas; publicação solicitada para www.meucbfpm.sbs.
+- [ ] Confirmar conclusão da publicação e entrega do e-mail de confirmação em um cadastro real.
 - [ ] Pagamentos reais: conexão de produção confirmada; aguarda compra de teste feita pelo proprietário.
 - [x] Atualizar preços, usar mensal como âncora, recomendar semestral e destacar economia anual com desconto e custo diário.
 - [x] Automatizar cadastro gratuito com confirmação de e-mail e senha escolhida pelo aluno.
