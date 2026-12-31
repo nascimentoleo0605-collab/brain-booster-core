@@ -301,3 +301,13 @@
     display: none;
   }
 }
+
+/* Sales landing remains scoped away from the existing student area. */
+.sales-page { --background: oklch(0.145 0.016 235); --card: oklch(0.205 0.025 235); }
+.sales-hero-shade { background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklch, var(--background) 94%, transparent) 25%, color-mix(in oklch, var(--background) 48%, transparent) 52%, transparent 82%), linear-gradient(0deg, var(--background), transparent 35%); }
+.sales-eyebrow { color: var(--primary); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+.sales-feature, .sales-plan { transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease; }
+.sales-plan:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+@media (hover: hover) { .sales-feature:hover { border-color: color-mix(in oklch, var(--primary) 60%, var(--border)); transform: translateY(-3px); } .sales-plan:hover { border-color: var(--primary); } }
+@media (max-width: 639px) { .sales-hero-shade { background: linear-gradient(90deg, color-mix(in oklch, var(--background) 93%, transparent), color-mix(in oklch, var(--background) 67%, transparent)), linear-gradient(0deg, var(--background), transparent 50%); } }
+@media (prefers-reduced-motion: reduce) { .sales-feature, .sales-plan { transition: none; } .sales-feature:hover { transform: none; } }
