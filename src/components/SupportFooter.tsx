@@ -8,13 +8,10 @@ export function SupportFooter({ open = false, onToggle }: { open?: boolean; onTo
   const panelId = useId();
   return (
     <div className="support-footer">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary"><LifeBuoy className="h-6 w-6" /></span>
-          <div className="min-w-0">
-            <p className="font-serif text-base font-semibold text-foreground">Precisa de uma mão?</p>
-            <p className="mt-1 text-sm text-muted-foreground">Estamos aqui para ajudar você a continuar.</p>
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2 text-muted-foreground">
+          <LifeBuoy aria-hidden="true" className="h-4 w-4 shrink-0" />
+          <p className="text-sm font-medium">Ajuda</p>
         </div>
         {onToggle ? (
           <Button variant="outline" className="support-footer-button gap-2" onClick={onToggle} aria-expanded={open} aria-controls={panelId}>
@@ -30,8 +27,8 @@ export function SupportFooter({ open = false, onToggle }: { open?: boolean; onTo
         )}
       </div>
       {onToggle && open && (
-        <section id={panelId} aria-label="Atendimento MEUCBFPM" className="mt-6 border-t border-border/70 pt-5">
-          <h2 className="font-serif text-lg font-semibold">Atendimento MEUCBFPM</h2>
+        <section id={panelId} aria-label="Atendimento MEUCBFPM" className="mt-4 border-t border-border/70 pt-4">
+          <h2 className="text-sm font-medium">Atendimento MEUCBFPM</h2>
           <SupportHelp />
         </section>
       )}

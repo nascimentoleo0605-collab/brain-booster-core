@@ -304,14 +304,11 @@
 
 /* Sales landing remains scoped away from the existing student area. */
 .support-footer {
-  border: 1px solid color-mix(in oklch, var(--primary) 22%, var(--border));
-  border-radius: 1rem;
-  padding: 1.5rem;
-  background: linear-gradient(115deg, color-mix(in oklch, var(--primary) 7%, var(--card)), var(--card));
-  box-shadow: 0 8px 28px -20px color-mix(in oklch, var(--primary) 40%, transparent);
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
 }
-.support-footer-button { min-height: 44px; border-color: color-mix(in oklch, var(--primary) 45%, var(--border)); color: var(--primary); transition: border-color 180ms ease, box-shadow 180ms ease; }
-@media (hover: hover) { .support-footer-button:hover { border-color: var(--primary); box-shadow: 0 0 18px -9px var(--primary); } }
+.support-footer-button { min-height: 44px; border-color: var(--border); color: var(--muted-foreground); background: transparent; box-shadow: none; transition: color 180ms ease, border-color 180ms ease; }
+@media (hover: hover) { .support-footer-button:hover { border-color: var(--primary); color: var(--foreground); } }
 @media (prefers-reduced-motion: reduce) { .support-footer-button { transition: none; } }
 .sales-page { --background: oklch(0.145 0.016 235); --card: oklch(0.205 0.025 235); }
 .sales-hero-shade { background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklch, var(--background) 94%, transparent) 25%, color-mix(in oklch, var(--background) 48%, transparent) 52%, transparent 82%), linear-gradient(0deg, var(--background), transparent 35%); }

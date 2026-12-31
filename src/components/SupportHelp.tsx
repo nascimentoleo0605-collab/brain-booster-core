@@ -8,7 +8,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { askSupport } from "@/lib/support.functions";
 import { whatsappMessage } from "@/lib/sales";
-import { MessageCircle, LifeBuoy } from "lucide-react";
 // One-shot troubleshooting form, not a chat transcript or conversation composer.
 export function SupportHelp() {
   const [signedIn, setSignedIn] = useState(false),
@@ -21,7 +20,7 @@ export function SupportHelp() {
   return (
     <div className="mt-3">
       <p className="text-sm leading-relaxed text-muted-foreground">
-        Tente a orientação automática. Se o problema continuar, fale diretamente com Leonardo.
+        Tire sua dúvida com a IA ou fale com Leonardo.
       </p>
       {signedIn ? (
         <form
@@ -45,8 +44,7 @@ export function SupportHelp() {
           <p className="text-[10px] text-muted-foreground">
             Não inclua senha, cartão ou outros dados sensíveis.
           </p>
-          <Button type="submit" disabled={help.isPending} className="w-full gap-2">
-            <LifeBuoy className="h-4 w-4" />
+          <Button type="submit" disabled={help.isPending} className="w-full sm:w-auto">
             {help.isPending ? "Preparando orientação…" : "Pedir ajuda à IA"}
           </Button>
           {help.data && (
@@ -65,16 +63,15 @@ export function SupportHelp() {
           <Link to="/auth" className="text-primary">
             Entre na conta
           </Link>{" "}
-          para usar o atendimento com IA. Para cadastro ou dificuldade de acesso, use o WhatsApp.
+          para usar a IA, ou fale pelo WhatsApp.
         </p>
       )}
-      <Button asChild variant="outline" className="mt-4 w-full gap-2">
+      <Button asChild variant="ghost" className="mt-4 w-full text-muted-foreground sm:w-auto">
         <a
           href={whatsappMessage("Olá, Leonardo! Preciso de ajuda com o MEUCBFPM.")}
           target="_blank"
           rel="noreferrer"
         >
-          <MessageCircle className="h-4 w-4" />
           Falar com Leonardo
         </a>
       </Button>
