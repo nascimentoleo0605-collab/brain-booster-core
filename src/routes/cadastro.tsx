@@ -5,6 +5,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { claimSession } from "@/lib/session-lock.functions";
 import { getStudyAccess } from "@/lib/access.functions";
+import { MIN_PASSWORD_LENGTH, passwordSchema } from "@/lib/password";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -52,7 +53,7 @@ function Signup() {
         .object({
           name: z.string().trim().min(2).max(120),
           email: z.string().trim().email().max(255),
-          password: z.string().min(8).max(72),
+          password: passwordSchema,
         })
         .parse({ name, email, password });
       const { data, error: err } = await supabase.auth.signUp({
@@ -76,7 +77,7 @@ function Signup() {
     } catch (e) {
       setError(
         e instanceof z.ZodError
-          ? "Confira seu nome, e-mail e senha de pelo menos 8 caracteres."
+          ? "Confira seu nome, e-mail e senha (mínimo de 6 caracteres)."
           : e instanceof Error
             ? e.message
             : "Não foi possível criar sua conta.",
@@ -143,7 +144,7 @@ function Signup() {
                   id="signup-password"
                   type="password"
                   autoComplete="new-password"
-                  minLength={8}
+                  minLength={MIN_PASSWORD_LENGTH}
                   maxLength={72}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

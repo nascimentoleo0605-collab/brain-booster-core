@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
@@ -107,7 +107,7 @@ function AuthPage() {
             <Button type="submit" className="w-full" disabled={busy}>
               {busy ? "Aguarde…" : mode === "setup" ? "Criar e entrar" : <span className="flex items-center justify-center gap-2">Entrar <ArrowRight className="h-4 w-4" /></span>}
             </Button>
-            {mode === "login" && <><Button type="button" variant="ghost" className="w-full text-xs" disabled={busy} onClick={async () => { if (!email) { toast.error("Informe seu e-mail para recuperar a senha."); return; } setBusy(true); const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: "https://www.meucbfpm.sbs/reset-password" }); setBusy(false); if (error) toast.error(error.message); else setResetSent(true); }}>Esqueci minha senha</Button>{resetSent && <p role="status" className="text-xs text-primary">Se houver uma conta com esse e-mail, você receberá o link de recuperação.</p>}<p className="text-center text-sm"><Link to="/cadastro" className="text-primary">Criar conta grátis por 24h</Link></p></>}
+            {mode === "login" && <><Button type="button" variant="ghost" className="w-full text-xs" disabled={busy} onClick={async () => { if (!email) { toast.error("Informe seu e-mail para recuperar a senha."); return; } setBusy(true); const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: "https://www.meucbfpm.sbs/reset-password" }); setBusy(false); if (error) toast.error(error.message); else setResetSent(true); }}>Esqueci minha senha</Button>{resetSent && <p role="status" className="text-xs text-primary">Se houver uma conta com esse e-mail, você receberá o link de recuperação.</p>}</>}
           </form>
         )}
         </div>

@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { MIN_PASSWORD_LENGTH } from "@/lib/password";
 export const Route = createFileRoute("/reset-password")({
   staticData: { sitemap: false },
   head: () => ({
@@ -59,7 +60,7 @@ function Reset() {
             <Input
               id="new-password"
               type="password"
-              minLength={8}
+              minLength={MIN_PASSWORD_LENGTH}
               maxLength={72}
               autoComplete="new-password"
               required

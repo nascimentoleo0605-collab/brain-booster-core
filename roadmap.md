@@ -1,4 +1,6 @@
 # Trabalho atual
+- [x] Retirar convite de conta grátis do login, mantendo o teste na página de vendas.
+- [x] Simplificar escolha de senha e retirar recomendações não solicitadas do atendimento.
 - [x] Preparar e-mails de conta do MEUCBFPM e estrutura de envio pelo domínio notify.meucbfpm.sbs.
 - [ ] Ativar envio do domínio após verificação e publicação; confirmar entrega real.
 - [x] Transformar a abertura em página de vendas com imagem, recursos, planos interativos e FAQ.
