@@ -25,9 +25,8 @@ import {
   Sparkles,
   Trophy,
   UserRound,
-  X,
 } from "lucide-react";
-import { SupportHelp } from "@/components/SupportHelp";
+import { SupportFooter } from "@/components/SupportFooter";
 import student from "@/assets/meucbfpm-student.asset.json";
 import {
   SALES_PLANS,
@@ -499,13 +498,14 @@ function Index() {
             <div>
               <p className="sales-eyebrow">Antes de começar</p>
               <h2 className="mt-4 font-serif text-3xl font-semibold">Dúvidas frequentes</h2>
-              <button
+              <a
+                href="#ajuda"
                 onClick={() => setChat(true)}
                 className="home-text-link mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary"
               >
                 <MessageCircle className="h-4 w-4" />
                 Falar com o atendimento
-              </button>
+              </a>
             </div>
             <Accordion type="single" collapsible>
               {faqs.map(([question, answer], i) => (
@@ -520,7 +520,10 @@ function Index() {
           </div>
         </section>
       </main>
-      <footer className="border-t border-border/60">
+      <footer id="ajuda" className="scroll-mt-24 border-t border-border/60">
+        <div className="mx-auto max-w-6xl px-5 pt-8 sm:px-8">
+          <SupportFooter open={chat} onToggle={() => setChat(!chat)} />
+        </div>
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-5 py-8 text-xs text-muted-foreground sm:flex-row sm:px-8">
           <p>
             <span className="font-semibold text-foreground">MEUCBFPM</span> · Pratique. Revise.
@@ -529,33 +532,7 @@ function Index() {
           <p>Plataforma independente. Sem vínculo oficial com a Brigada Militar.</p>
         </div>
       </footer>
-      {chat && (
-        <aside
-          aria-label="Atendimento MEUCBFPM"
-          className="fixed bottom-24 right-5 z-40 max-h-[70vh] overflow-y-auto w-[min(380px,calc(100vw-40px))] rounded-xl border border-primary/30 bg-popover p-5 shadow-xl"
-        >
-          <div className="flex items-center justify-between">
-            <p className="font-semibold">Atendimento MEUCBFPM</p>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setChat(false)}
-              aria-label="Fechar atendimento"
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          </div>
-          <SupportHelp />
-        </aside>
-      )}
-      <Button
-        size="icon"
-        className="home-button fixed bottom-5 right-5 z-40 h-13 w-13 rounded-full shadow-lg"
-        aria-label={chat ? "Fechar chat de atendimento" : "Abrir chat de atendimento"}
-        onClick={() => setChat(!chat)}
-      >
-        <MessageCircle className="h-6 w-6" />
-      </Button>
+
     </div>
   );
 }

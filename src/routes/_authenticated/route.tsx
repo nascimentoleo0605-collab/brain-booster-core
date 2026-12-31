@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { SupportHelp } from "@/components/SupportHelp";
+import { SupportFooter } from "@/components/SupportFooter";
 import { StudyAccessBanner } from "@/components/StudyAccessBanner";
 import { checkSession } from "@/lib/session-lock.functions";
 import { Button } from "@/components/ui/button";
@@ -97,7 +97,7 @@ function Layout() {
             </Button>
           </div>
         </aside>
-        <section className="min-w-0 flex-1">
+        <section className="flex min-w-0 flex-1 flex-col">
           <header className="flex h-16 items-center justify-between gap-3 border-b bg-background/40 px-4 backdrop-blur md:h-20 md:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <Button variant="ghost" size="icon" onClick={goBack} aria-label="Voltar à página anterior" title="Voltar">
@@ -110,12 +110,13 @@ function Layout() {
             </div>
             <Button variant="ghost" size="icon" className="md:hidden" onClick={signOut} aria-label="Sair"><LogOut /></Button>
           </header>
-          <main className="mx-auto max-w-6xl px-4 py-6 pb-24 md:px-8 md:py-8 md:pb-8">
-            <div className="mb-4 flex justify-end"><Button variant="outline" size="sm" onClick={() => setSupportOpen(!supportOpen)}>{supportOpen ? "Fechar ajuda" : "Preciso de ajuda"}</Button></div>
-            {supportOpen && <section className="mb-6 rounded-xl border bg-card p-5"><h2 className="font-serif text-lg font-semibold">Atendimento MEUCBFPM</h2><SupportHelp /></section>}
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8 md:py-8">
             <StudyAccessBanner userId={user.id} />
             <div key={pathname} className="animate-page-in"><Outlet /></div>
           </main>
+          <footer role="contentinfo" aria-label="Ajuda da área de estudos" className="mx-auto w-full max-w-6xl px-4 pb-24 md:px-8 md:pb-8">
+            <SupportFooter open={supportOpen} onToggle={() => setSupportOpen(!supportOpen)} />
+          </footer>
         </section>
       </div>
     </div>

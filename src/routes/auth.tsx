@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { ArrowRight, BookOpen, LockKeyhole, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, BookOpen, LockKeyhole, Mail } from "lucide-react";
+import { SupportFooter } from "@/components/SupportFooter";
 
 export const Route = createFileRoute("/auth")({
   staticData: { sitemap: false },
@@ -69,7 +70,8 @@ function AuthPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
+    <div className="flex min-h-screen flex-col bg-background px-4">
+      <main className="flex flex-1 items-center justify-center py-10">
       <div className="w-full max-w-md animate-rise-in">
         <div className="mb-8 flex flex-col items-center text-center">
           <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-primary text-primary-foreground"><BookOpen className="h-7 w-7" /></span>
@@ -111,10 +113,9 @@ function AuthPage() {
           </form>
         )}
         </div>
-        <a href="https://wa.me/55984679565" target="_blank" rel="noreferrer" className="mx-auto mt-6 flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary">
-          <MessageCircle className="h-4 w-4" /> Precisa de ajuda? Fale pelo WhatsApp
-        </a>
       </div>
+      </main>
+      <footer className="mx-auto w-full max-w-3xl pb-6"><SupportFooter /></footer>
     </div>
   );
 }
