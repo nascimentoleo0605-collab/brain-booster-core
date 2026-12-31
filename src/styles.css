@@ -192,3 +192,16 @@
   .greet-name { animation: name-glow 4s ease-in-out 600ms infinite; }
   .greet-sweep { animation: sweep 5.5s ease-in-out 900ms infinite; }
 }
+
+/* Public home: scoped surfaces preserve the study area's theme. */
+.home-intro {
+  background: radial-gradient(ellipse at 85% 25%, color-mix(in oklch, var(--primary) 9%, transparent), transparent 60%), var(--background);
+}
+.home-grid {
+  background-image: linear-gradient(color-mix(in oklch, var(--border) 18%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--border) 18%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to right, transparent, var(--foreground));
+}
+.home-preview {
+  box-shadow: 0 24px 80px -30px color-mix(in oklch, var(--primary) 20%, transparent);
+}
