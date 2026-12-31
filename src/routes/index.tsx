@@ -29,14 +29,14 @@ const resources = [
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="home-page min-h-screen bg-background">
       <a href="#conteudo" className="sr-only rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50">Ir para o conteúdo</a>
       <header className="border-b border-border/60">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <div className="flex items-center gap-2.5 font-serif text-lg font-semibold tracking-tight"><BookOpen className="h-5 w-5 text-primary" aria-hidden="true" />MEUCBFPM</div>
           <div className="flex items-center gap-8">
-            <a href="#recursos" className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline">Conheça a plataforma</a>
-            <Button asChild variant="outline" className="gap-2"><Link to="/auth">Entrar <ArrowUpRight className="h-4 w-4" /></Link></Button>
+            <a href="#recursos" className="home-text-link hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline">Conheça a plataforma</a>
+            <Button asChild variant="outline" className="home-button home-button-outline gap-2"><Link to="/auth">Entrar <ArrowUpRight className="h-4 w-4" /></Link></Button>
           </div>
         </div>
       </header>
@@ -49,8 +49,8 @@ function Index() {
               <h1 className="max-w-xl font-serif text-4xl font-semibold leading-[1.15] tracking-tight sm:text-5xl lg:text-[3.4rem]">Não basta estudar.<br /><span className="text-primary">Estude com direção.</span></h1>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">Da primeira questão à revisão final. Reúna prática, inteligência artificial e seu desempenho em uma rotina que faz sentido.</p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Button asChild size="lg" className="h-12 gap-3 px-6"><Link to="/auth">Acessar minha conta <ArrowRight className="h-4 w-4" /></Link></Button>
-                <a href="#recursos" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-primary">Explorar os recursos <ArrowUpRight className="h-4 w-4" /></a>
+                <Button asChild size="lg" className="home-button home-button-primary h-12 gap-3 px-6"><Link to="/auth">Acessar minha conta <ArrowRight className="h-4 w-4" /></Link></Button>
+                <a href="#recursos" className="home-text-link inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-primary">Explorar os recursos <ArrowUpRight className="h-4 w-4" /></a>
               </div>
               <p className="mt-5 flex items-center gap-2 text-xs text-muted-foreground"><LockKeyhole className="h-3.5 w-3.5" />Acesso com a conta fornecida pelo administrador.</p>
             </div>
@@ -87,7 +87,7 @@ function Index() {
             ].map(({ number, title, text }) => <div key={number} className="flex gap-4"><span className="font-serif text-3xl font-semibold text-primary/50">{number}</span><div><h3 className="font-serif text-base font-semibold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p></div></div>)}</div>
           </div>
         </section>
-        <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20"><div className="home-intro rounded-2xl border border-primary/20 p-7 text-center sm:p-12"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">O próximo passo é seu</p><h2 className="mt-4 font-serif text-2xl font-semibold sm:text-3xl">Transforme estudo em evolução.</h2><p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">Entre na sua conta, escolha seu foco e continue sua preparação no MEUCBFPM.</p><Button asChild size="lg" className="mt-7 gap-3"><Link to="/auth">Começar a estudar <ArrowRight className="h-4 w-4" /></Link></Button></div></section>
+        <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20"><div className="home-intro rounded-2xl border border-primary/20 p-7 text-center sm:p-12"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">O próximo passo é seu</p><h2 className="mt-4 font-serif text-2xl font-semibold sm:text-3xl">Transforme estudo em evolução.</h2><p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">Entre na sua conta, escolha seu foco e continue sua preparação no MEUCBFPM.</p><Button asChild size="lg" className="home-button home-button-primary mt-7 gap-3"><Link to="/auth">Começar a estudar <ArrowRight className="h-4 w-4" /></Link></Button></div></section>
       </main>
       <footer className="border-t border-border/60"><div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-5 py-6 text-xs text-muted-foreground sm:flex-row sm:px-8"><p><span className="font-semibold text-foreground">MEUCBFPM</span> · Pratique. Revise. Evolua.</p><p>Seu espaço de estudos para o CBFPM.</p></div></footer>
     </div>
