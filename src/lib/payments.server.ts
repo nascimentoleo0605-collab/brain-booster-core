@@ -163,7 +163,10 @@ export async function beginStudyCheckout(userId: string, planId: SalesPlanId, or
             },
           ],
           external_reference: order.id,
-          payment_methods: { installments: 12 },
+          payment_methods: {
+            installments: plan.months,
+            default_installments: plan.months,
+          },
           notification_url: notification,
           back_urls: { success: back, pending: back, failure: back },
           auto_return: "approved",

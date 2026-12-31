@@ -25,7 +25,12 @@ afterEach(() => {
 });
 
 describe("Preferências de parcelamento", () => {
-  it.each(SALES_PLANS)("permite até 12 parcelas no plano $id sem mudar o total", async (plan) => {
+  it.each([
+    { plan: SALES_PLANS[0], installments: 1 },
+    { plan: SALES_PLANS[1], installments: 3 },
+    { plan: SALES_PLANS[2], installments: 6 },
+    { plan: SALES_PLANS[3], installments: 12 },
+  ])("sugere e limita a $installments parcelas sem mudar o total", async ({ plan, installments }) => {
     const orderId = "00000000-0000-4000-8000-000000000001";
     const userId = "00000000-0000-4000-8000-000000000002";
     const checkoutUrl = "https://www.mercadopago.com.br/checkout/test";
@@ -57,7 +62,7 @@ describe("Preferências de parcelamento", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const request = fetchMock.mock.calls[0]?.[1] as RequestInit;
     const body = JSON.parse(String(request.body));
-    expect(body.payment_methods).toEqual({ installments: 12 });
+    expect(body.payment_methods).toEqual({ installments, default_installments: installments });
     expect(body.items).toEqual([{
       id: plan.id, title: `MEUCBFPM — plano ${plan.name} (${plan.months} meses)`,
       quantity: 1, unit_price: planTotal(plan) / 100, currency_id: "BRL",
