@@ -29,3 +29,4 @@
 
 - Commerce uses authenticated server functions plus verified Mercado Pago reads and atomic SQL fulfillment; prices come from sales.ts and matching SQL validation, because browser prices are untrusted.
 - New support inference uses the Gateway SDK server-side and the existing model; it only advises and never changes account, payment, or access state.
+- Email uses Lovable managed sending and signed SDK auth handlers under /lovable/email; keep secrets server-only and do not create email queues or generic send endpoints.

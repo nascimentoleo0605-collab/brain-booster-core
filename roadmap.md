@@ -1,4 +1,6 @@
 # Trabalho atual
+- [x] Preparar e-mails de conta do MEUCBFPM e estrutura de envio pelo domínio notify.meucbfpm.sbs.
+- [ ] Ativar envio do domínio após verificação e publicação; confirmar entrega real.
 - [x] Transformar a abertura em página de vendas com imagem, recursos, planos interativos e FAQ.
 - [x] Conectar Mercado Pago e criar pagamento com confirmação segura e liberação do período comprado.
 - [x] Aplicar teste de 24 horas, 30 respostas, uma geração por ferramenta e sem Provão, preservando contas atuais.
