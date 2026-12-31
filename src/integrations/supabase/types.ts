@@ -20,6 +20,7 @@ export type Database = {
           session_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           session_id: string
@@ -39,6 +40,7 @@ export type Database = {
           created_at: string
           kind: string
         }
+        ComputedFields: never
         Insert: {
           cache_key: string
           content: string
@@ -61,6 +63,7 @@ export type Database = {
           kind: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -86,6 +89,7 @@ export type Database = {
           topic: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -113,6 +117,7 @@ export type Database = {
           selected_index: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -146,6 +151,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -162,36 +168,37 @@ export type Database = {
       }
       provao_sessions: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           batch_count: number
           completed_at: string | null
           created_at: string
           id: string
-          questions: Json
+          questions: NonNullable<Json>
           score: number | null
           status: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           batch_count?: number
           completed_at?: string | null
           created_at?: string
           id?: string
-          questions?: Json
+          questions?: NonNullable<Json>
           score?: number | null
           status?: string
           updated_at?: string
           user_id: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           batch_count?: number
           completed_at?: string | null
           created_at?: string
           id?: string
-          questions?: Json
+          questions?: NonNullable<Json>
           score?: number | null
           status?: string
           updated_at?: string
@@ -207,11 +214,12 @@ export type Database = {
           explanation: string
           id: string
           image_path: string | null
-          options: Json
+          options: NonNullable<Json>
           statement: string
           subject: string
           topic: string
         }
+        ComputedFields: never
         Insert: {
           correct_index: number
           created_at?: string
@@ -219,7 +227,7 @@ export type Database = {
           explanation?: string
           id?: string
           image_path?: string | null
-          options: Json
+          options: NonNullable<Json>
           statement: string
           subject: string
           topic?: string
@@ -231,7 +239,7 @@ export type Database = {
           explanation?: string
           id?: string
           image_path?: string | null
-          options?: Json
+          options?: NonNullable<Json>
           statement?: string
           subject?: string
           topic?: string
@@ -247,6 +255,7 @@ export type Database = {
           title: string
           topic: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -271,6 +280,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
