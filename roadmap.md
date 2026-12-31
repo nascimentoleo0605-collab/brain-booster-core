@@ -1,4 +1,5 @@
 # Trabalho atual
+- [x] Permitir escolher qualquer um dos quatro planos na tela de assinatura após o teste e conferir a navegação.
 - [x] Posicionar ajuda nos rodapés da página inicial, login e área de estudos com apresentação discreta e bonita.
 - [x] Retirar convite de conta grátis do login, mantendo o teste na página de vendas.
 - [x] Simplificar escolha de senha e retirar recomendações não solicitadas do atendimento.

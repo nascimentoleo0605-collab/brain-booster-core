@@ -85,6 +85,40 @@ function Subscription() {
         <div className="mt-8 rounded-2xl border border-primary/25 bg-card/40 p-7">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">MEUCBFPM</p>
           <h1 className="mt-4 font-serif text-3xl font-semibold">Sua preparação continua.</h1>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Escolha o plano que combina com você para continuar após o teste gratuito.
+          </p>
+          <nav aria-label="Escolha seu plano" className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {SALES_PLANS.map((option) => (
+              <Link
+                key={option.id}
+                to="/assinatura"
+                search={{ plano: option.id }}
+                aria-label={`Plano ${option.name}`}
+                aria-current={plan.id === option.id ? "page" : undefined}
+                className={`rounded-xl border p-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  plan.id === option.id
+                    ? "border-primary bg-primary/10 shadow-sm"
+                    : "border-border bg-background/40 hover:border-primary/60 hover:bg-primary/5"
+                }`}
+              >
+                <span className="flex items-center justify-between gap-2 text-sm font-semibold">
+                  {option.name}
+                  {plan.id === option.id && <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />}
+                </span>
+                <span className="mt-2 block text-xs font-semibold text-primary">
+                  {option.id === "semestral" ? "Recomendado" : option.id === "anual" ? "Maior economia" : option.id === "mensal" ? "Preço de referência" : "Economia por 3 meses"}
+                </span>
+                <span className="mt-3 block font-serif text-xl font-semibold">
+                  {money(option.monthlyCents)}<span className="font-sans text-xs font-normal text-muted-foreground">/mês</span>
+                </span>
+                <span className="mt-2 block text-xs text-muted-foreground">
+                  Total de {money(planTotal(option))} · {option.months} {option.months === 1 ? "mês" : "meses"}
+                </span>
+                {planDiscount(option) > 0 && <span className="mt-2 block text-xs text-primary">Economize {planDiscount(option)}%</span>}
+              </Link>
+            ))}
+          </nav>
           <p className="mt-4 text-muted-foreground">
             Plano {plan.name.toLowerCase()} · {plan.months} {plan.months === 1 ? "mês" : "meses"} de
             acesso
