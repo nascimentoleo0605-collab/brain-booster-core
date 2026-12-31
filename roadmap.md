@@ -4,4 +4,8 @@
 - [ ] Aplicar teste de 24 horas, 30 respostas, uma geração por ferramenta e sem Provão, preservando contas atuais.
 - [ ] Integrar atendimento pelo WhatsApp confirmado.
 - [ ] Verificar a página, as regras de acesso e publicar.
-- [ ] Pagamentos reais: aguarda credenciais de produção do Mercado Pago e compra de teste autorizada pelo proprietário.
+- [ ] Pagamentos reais: conexão de produção confirmada; aguarda compra de teste feita pelo proprietário.
+- [ ] Atualizar preços, usar mensal como âncora, recomendar semestral e destacar economia anual com desconto e custo diário.
+- [ ] Automatizar cadastro gratuito com confirmação de e-mail e senha escolhida pelo aluno.
+- [ ] Acrescentar atendimento com IA e encaminhamento ao WhatsApp do proprietário.
+- [ ] Enviar orientação de acesso por SMS ou WhatsApp: aguarda conexão de envio e confirmação do número do aluno.

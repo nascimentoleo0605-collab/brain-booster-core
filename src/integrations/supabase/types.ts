@@ -246,6 +246,108 @@ export type Database = {
         }
         Relationships: []
       }
+      study_access: {
+        Row: {
+          assistant_used: number
+          legacy: boolean
+          paid_until: string | null
+          summary_used: number
+          trial_answers: number
+          trial_started: boolean
+          trial_until: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          assistant_used?: number
+          legacy?: boolean
+          paid_until?: string | null
+          summary_used?: number
+          trial_answers?: number
+          trial_started?: boolean
+          trial_until?: string
+          user_id: string
+        }
+        Update: {
+          assistant_used?: number
+          legacy?: boolean
+          paid_until?: string | null
+          summary_used?: number
+          trial_answers?: number
+          trial_started?: boolean
+          trial_until?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "study_access_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      study_orders: {
+        Row: {
+          checkout_claimed: boolean
+          checkout_url: string | null
+          created_at: string
+          currency: string
+          id: string
+          months: number
+          mp_payment_id: string | null
+          plan: string
+          preference_id: string | null
+          status: string
+          total_cents: number
+          user_id: string
+          valid_from: string | null
+          valid_until: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          checkout_claimed?: boolean
+          checkout_url?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          months: number
+          mp_payment_id?: string | null
+          plan: string
+          preference_id?: string | null
+          status?: string
+          total_cents: number
+          user_id: string
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          checkout_claimed?: boolean
+          checkout_url?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          months?: number
+          mp_payment_id?: string | null
+          plan?: string
+          preference_id?: string | null
+          status?: string
+          total_cents?: number
+          user_id?: string
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "study_orders_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subject_materials: {
         Row: {
           content: string
@@ -298,6 +400,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apply_study_payment: {
+        Args: {
+          _cents: number
+          _currency: string
+          _order: string
+          _payment: string
+          _status: string
+        }
+        Returns: boolean
+      }
+      can_study: { Args: { _user: string }; Returns: boolean }
+      claim_study_checkout: {
+        Args: { _months: number; _plan: string; _total: number; _user: string }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -305,6 +422,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      release_trial_generation: {
+        Args: { _kind: string; _user: string }
+        Returns: undefined
+      }
+      reserve_trial_generation: {
+        Args: { _kind: string; _user: string }
+        Returns: boolean
+      }
+      start_study_trial: { Args: { _user: string }; Returns: undefined }
     }
     Enums: {
       app_role: "admin" | "user"

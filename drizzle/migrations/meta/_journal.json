@@ -8,6 +8,34 @@
       "when": 1791557878321,
       "tag": "0000_subject_materials",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798743879791,
+      "tag": "0001_sales_access_and_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798743944262,
+      "tag": "0002_claim_study_checkout",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798744227737,
+      "tag": "0003_update_plan_prices_and_refund_periods",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798744416668,
+      "tag": "0004_self_service_trial_accounts",
+      "breakpoints": true
     }
   ]
 }

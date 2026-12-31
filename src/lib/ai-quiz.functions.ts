@@ -8,6 +8,8 @@ export const generateAiQuiz = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ subject: z.string().min(1).max(120), topic: z.string().max(120).nullable(), count: z.union([z.literal(10), z.literal(20), z.literal(30)]).default(10) }).parse(d))
   .handler(async ({ data, context }) => {
+    const { withTrialGeneration } = await import("./access.server");
+    return withTrialGeneration(context, "assistant", async () => {
     const lim = await import("./daily-limit.server");
     if (data.topic) {
       // Prefer admin-provided study material so questions differ from the bank.
@@ -50,12 +52,15 @@ export const generateAiQuiz = createServerFn({ method: "POST" })
     if (!questions.length) { const failed = settled.find((r) => r.status === "rejected"); throw failed && failed.reason instanceof Error ? failed.reason : new Error("A IA não conseguiu gerar as questões. Tente novamente."); }
     await lim.recordUsage(context.userId, "assistant", questions.length);
     return questions.map((x, i) => ({ id: `${i}`, ...x }));
+    });
   });
 
 export const generateAiQuizFromMaterial = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ material: z.string().min(200, "O PDF tem pouco texto legível.").max(200_000), count: z.union([z.literal(10), z.literal(20), z.literal(30)]).default(10) }).parse(d))
   .handler(async ({ data, context }) => {
+    const { withTrialGeneration } = await import("./access.server");
+    return withTrialGeneration(context, "assistant", async () => {
     const lim = await import("./daily-limit.server");
     const apiKey = process.env["LOVABLE_API_KEY"];
     if (!apiKey) throw new Error("A geração por IA não está configurada.");
@@ -63,4 +68,5 @@ export const generateAiQuizFromMaterial = createServerFn({ method: "POST" })
     const qs = await generateFromMaterial(apiKey, data.material.slice(0, 25_000), data.count);
     await lim.recordUsage(context.userId, "assistant", qs.length);
     return qs.map((x, i) => ({ id: `${i}`, ...x }));
+    });
   });

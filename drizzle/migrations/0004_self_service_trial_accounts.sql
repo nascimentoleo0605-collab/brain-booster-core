@@ -1,0 +1,5 @@
+ALTER TABLE public.study_access ADD COLUMN trial_started boolean NOT NULL DEFAULT false;
+UPDATE public.study_access SET trial_started=true WHERE legacy=true;
+CREATE OR REPLACE FUNCTION public.initialize_study_access() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN INSERT INTO public.study_access(user_id) VALUES(NEW.id) ON CONFLICT DO NOTHING; INSERT INTO public.user_roles(user_id,role) VALUES(NEW.id,'user') ON CONFLICT(user_id,role) DO NOTHING; RETURN NEW; END $$;
+CREATE FUNCTION public.start_study_trial(_user uuid) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN UPDATE public.study_access SET trial_until=now()+interval '24 hours',trial_started=true WHERE user_id=_user AND NOT trial_started; END $$;
+REVOKE ALL ON FUNCTION public.start_study_trial(uuid) FROM PUBLIC,anon,authenticated; GRANT EXECUTE ON FUNCTION public.start_study_trial(uuid) TO service_role;

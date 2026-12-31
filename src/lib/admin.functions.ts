@@ -45,7 +45,7 @@ async function assertAdmin(ctx: { supabase: any; userId: string }) {
 
 export const createStudent = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => userSchema.extend({ isAdmin: z.boolean().default(false) }).parse(d))
+  .inputValidator((d) => userSchema.extend({ isAdmin: z.boolean().default(false), trial: z.boolean().default(true) }).parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -56,9 +56,14 @@ export const createStudent = createServerFn({ method: "POST" })
       user_metadata: { full_name: data.fullName },
     });
     if (error || !created.user) throw new Error(error?.message ?? "Erro ao criar usuário");
-    await supabaseAdmin
+    const { error: roleError } = await supabaseAdmin
       .from("user_roles")
-      .insert({ user_id: created.user.id, role: data.isAdmin ? "admin" : "user" });
+      .upsert({ user_id: created.user.id, role: data.isAdmin ? "admin" : "user" }, { onConflict: "user_id,role" });
+    if (roleError) throw new Error("Conta criada, mas não foi possível configurar o papel. Fale com o atendimento.");
+    if (!data.trial) {
+      const { error: accessError } = await supabaseAdmin.from("study_access").update({ legacy: true }).eq("user_id", created.user.id);
+      if (accessError) throw new Error("Não foi possível configurar o acesso integral da conta.");
+    }
     return { ok: true };
   });
 

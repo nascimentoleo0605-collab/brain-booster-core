@@ -78,7 +78,7 @@ function Provao() {
     </header>
 
     {isPending && <p className="flex items-center gap-2 text-muted-foreground"><LoaderCircle className="size-4 animate-spin" /> Carregando seu Provão…</p>}
-    {error && <div role="alert" className="text-destructive">Não foi possível carregar seu Provão. Atualize a página para tentar novamente.</div>}
+    {error && <div role="alert" className="text-destructive">{error instanceof Error && error.message.includes("exclusivo") ? error.message : "Não foi possível carregar seu Provão. Atualize a página para tentar novamente."}</div>}
 
     {!isPending && !error && (!session || (done && reviewing)) && <section className="space-y-4 py-8">
       <div className="flex size-14 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary"><ClipboardCheck size={30} /></div>

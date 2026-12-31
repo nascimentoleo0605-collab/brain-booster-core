@@ -12,6 +12,8 @@ export const generateStudySummary = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => summaryInput.parse(data))
   .handler(async ({ data, context }) => {
+    const { withTrialGeneration } = await import("./access.server");
+    return withTrialGeneration(context, "summary", async () => {
     const apiKey = process.env['LOVABLE_API_KEY']!;
     if (!apiKey) throw new Error("A geração por IA não está configurada neste momento.");
 
@@ -35,4 +37,5 @@ export const generateStudySummary = createServerFn({ method: "POST" })
     });
     if (summary) await supabaseAdmin.from("ai_cache").upsert({ kind: "summary", cache_key: key, content: summary });
     return { summary };
+    });
   });

@@ -152,7 +152,7 @@ function Estudar() {
     setSaving(true);
     const { error } = await supabase.from("attempts").insert({ question_id: q.id, selected_index: selected, is_correct: false });
     setSaving(false);
-    if (error) { toast.error("Não foi possível salvar sua resposta."); return; }
+    if (error) { toast.error(error.message.includes("teste") ? error.message : "Não foi possível salvar sua resposta."); return; }
     setReviewingQuestionId(q.id);
     setAnswered(true);
     setSessionAnswers((prev) => ({ ...prev, [q.id]: selected }));

@@ -1,8 +1,9 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { needsSetup, setupFirstAdmin } from "@/lib/admin.functions";
+import { getStudyAccess } from "@/lib/access.functions";
 import { claimSession } from "@/lib/session-lock.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,6 +33,8 @@ function AuthPage() {
   const checkSetup = useServerFn(needsSetup);
   const setup = useServerFn(setupFirstAdmin);
   const claim = useServerFn(claimSession);
+  const access = useServerFn(getStudyAccess);
+  const [resetSent, setResetSent] = useState(false);
   const [mode, setMode] = useState<"login" | "setup" | null>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -56,6 +59,7 @@ function AuthPage() {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw new Error("E-mail ou senha incorretos.");
       await claim();
+      await access();
       navigate({ to: "/painel", replace: true });
     } catch (err) {
       toast.error((err as Error).message);
@@ -83,7 +87,7 @@ function AuthPage() {
               <p className="mt-1 text-sm text-muted-foreground">
                 {mode === "setup"
                   ? "Primeiro acesso: crie a conta do administrador."
-                  : "Use o acesso fornecido pelo administrador."}
+                  : "Use seu e-mail e senha para continuar."}
               </p>
             </div>
             {mode === "setup" && (
@@ -103,6 +107,7 @@ function AuthPage() {
             <Button type="submit" className="w-full" disabled={busy}>
               {busy ? "Aguarde…" : mode === "setup" ? "Criar e entrar" : <span className="flex items-center justify-center gap-2">Entrar <ArrowRight className="h-4 w-4" /></span>}
             </Button>
+            {mode === "login" && <><Button type="button" variant="ghost" className="w-full text-xs" disabled={busy} onClick={async () => { if (!email) { toast.error("Informe seu e-mail para recuperar a senha."); return; } setBusy(true); const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: "https://www.meucbfpm.sbs/reset-password" }); setBusy(false); if (error) toast.error(error.message); else setResetSent(true); }}>Esqueci minha senha</Button>{resetSent && <p role="status" className="text-xs text-primary">Se houver uma conta com esse e-mail, você receberá o link de recuperação.</p>}<p className="text-center text-sm"><Link to="/cadastro" className="text-primary">Criar conta grátis por 24h</Link></p></>}
           </form>
         )}
         </div>

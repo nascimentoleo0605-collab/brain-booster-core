@@ -63,11 +63,15 @@ function clean(row: { id: string; subject: string; topic: string; statement: str
 }
 
 export const getProvao = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const { requirePaidStudy } = await import("./access.server");
+  await requirePaidStudy(context);
   const row = await current(context.userId);
   return row ? visible(row) : null;
 });
 
 export const startProvao = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const { requirePaidStudy } = await import("./access.server");
+  await requirePaidStudy(context);
   const existing = await current(context.userId);
   if (existing?.status === "draft") return visible(existing);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -80,6 +84,8 @@ export const addProvaoBatch = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input) => z.object({ id: uuid }).parse(input))
   .handler(async ({ context, data }) => {
+    const { requirePaidStudy } = await import("./access.server");
+    await requirePaidStudy(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin.from("provao_sessions").select("*").eq("id", data.id).eq("user_id", context.userId).single();
     if (error || !row || row.status !== "draft") throw new Error("Provão não encontrado ou já finalizado.");
@@ -118,6 +124,8 @@ export const saveProvaoAnswer = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input) => z.object({ id: uuid, index: z.number().int().min(0).max(49), selected: z.number().int().min(0).max(3) }).parse(input))
   .handler(async ({ context, data }) => {
+    const { requirePaidStudy } = await import("./access.server");
+    await requirePaidStudy(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row } = await supabaseAdmin.from("provao_sessions").select("*").eq("id", data.id).eq("user_id", context.userId).single();
     if (!row || row.status !== "draft" || !Array.isArray(row.questions) || row.questions.length !== 50 || !row.questions[data.index]) throw new Error("Provão indisponível para responder.");
@@ -132,6 +140,8 @@ export const saveProvaoAnswer = createServerFn({ method: "POST" })
 export const finishProvao = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth]).inputValidator((input) => z.object({ id: uuid }).parse(input))
   .handler(async ({ context, data }) => {
+    const { requirePaidStudy } = await import("./access.server");
+    await requirePaidStudy(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row } = await supabaseAdmin.from("provao_sessions").select("*").eq("id", data.id).eq("user_id", context.userId).single();
     if (!row || row.status !== "draft") throw new Error("Provão não encontrado ou já finalizado.");

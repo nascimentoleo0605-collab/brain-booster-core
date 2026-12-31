@@ -37,7 +37,7 @@ function Usuarios() {
       return (p ?? []).map((u) => ({ ...u, isAdmin: !!r?.some((x) => x.user_id === u.id && x.role === "admin") }));
     },
   });
-  const [f, setF] = useState({ fullName: "", email: "", password: "", isAdmin: false });
+  const [f, setF] = useState({ fullName: "", email: "", password: "", isAdmin: false, trial: true });
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
@@ -46,7 +46,7 @@ function Usuarios() {
     try {
       await create({ data: f });
       toast.success("Conta criada");
-      setF({ fullName: "", email: "", password: "", isAdmin: false });
+      setF({ fullName: "", email: "", password: "", isAdmin: false, trial: true });
       qc.invalidateQueries({ queryKey: ["users"] });
     } catch (err) {
       toast.error((err as Error).message);
@@ -63,6 +63,7 @@ function Usuarios() {
         <div className="space-y-1.5"><Label>E-mail</Label><Input type="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
         <div className="space-y-1.5"><Label>Senha</Label><Input minLength={6} required value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></div>
         <label className="flex items-center gap-2 text-sm"><Checkbox checked={f.isAdmin} onCheckedChange={(v) => setF({ ...f, isAdmin: !!v })} /> Também é administrador</label>
+        <label className="flex items-center gap-2 text-sm"><Checkbox checked={f.trial} onCheckedChange={(v) => setF({ ...f, trial: !!v })} /> Teste de 24 horas (desmarque para acesso integral)</label>
         <Button type="submit" className="w-full" disabled={busy}>{busy ? "Criando…" : "Criar conta"}</Button>
       </form>
       <div className="space-y-3">

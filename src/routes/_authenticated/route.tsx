@@ -1,9 +1,11 @@
 import { createFileRoute, Outlet, redirect, Link, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
+import { SupportHelp } from "@/components/SupportHelp";
+import { StudyAccessBanner } from "@/components/StudyAccessBanner";
 import { checkSession } from "@/lib/session-lock.functions";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, BarChart3, BookOpen, BookMarked, ClipboardCheck, Sparkles, FileQuestion, GraduationCap, LogOut, Users, Trophy, LayoutGrid } from "lucide-react";
@@ -26,6 +28,7 @@ export const Route = createFileRoute("/_authenticated")({
 
 function Layout() {
   const { isAdmin, user } = Route.useRouteContext();
+  const [supportOpen, setSupportOpen] = useState(false);
   const qc = useQueryClient();
   const navigate = useNavigate();
   const router = useRouter();
@@ -108,6 +111,9 @@ function Layout() {
             <Button variant="ghost" size="icon" className="md:hidden" onClick={signOut} aria-label="Sair"><LogOut /></Button>
           </header>
           <main className="mx-auto max-w-6xl px-4 py-6 pb-24 md:px-8 md:py-8 md:pb-8">
+            <div className="mb-4 flex justify-end"><Button variant="outline" size="sm" onClick={() => setSupportOpen(!supportOpen)}>{supportOpen ? "Fechar ajuda" : "Preciso de ajuda"}</Button></div>
+            {supportOpen && <section className="mb-6 rounded-xl border bg-card p-5"><h2 className="font-serif text-lg font-semibold">Atendimento MEUCBFPM</h2><SupportHelp /></section>}
+            <StudyAccessBanner userId={user.id} />
             <div key={pathname} className="animate-page-in"><Outlet /></div>
           </main>
         </section>

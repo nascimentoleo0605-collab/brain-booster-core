@@ -11,7 +11,7 @@
 
 ## Decisions
 - The site name is MEUCBFPM; use it consistently in visible branding and page titles.
-- Only admins create accounts (public signup disabled); account creation runs in server functions in src/lib/admin.functions.ts — needs privileged access.
+- Students self-register with email/password confirmation; profiles initialize a user role and protected trial access automatically, while only admins may grant full access or admin roles.
 - First admin is created via /auth setup form, only while no admin exists.
 - Question options stored as a JSON array of strings (2–6) so formats can grow later.
 - Admin parses and reviews PDFs locally before saving; source files stay private.
@@ -26,3 +26,6 @@
 - Paginate question-bank reads up to 1,500 to bypass the per-request row ceiling.
 - Shuffle questions per filter, not answer. Export summaries as local PDFs with Unicode fonts for privacy and accents.
 - Each account may stay signed in on at most 2 devices; session ids are tracked server-side and the oldest is signed out on check, limiting account sharing.
+
+- Commerce uses authenticated server functions plus verified Mercado Pago reads and atomic SQL fulfillment; prices come from sales.ts and matching SQL validation, because browser prices are untrusted.
+- New support inference uses the Gateway SDK server-side and the existing model; it only advises and never changes account, payment, or access state.
